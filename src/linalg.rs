@@ -113,7 +113,7 @@ mod tests {
             C::new(0.2, 0.7),
             C::new(3.0, -1.0),
         ];
-        let expected = vec![C::new(1.0, 1.0), C::new(-2.0, 0.5), C::new(0.3, -0.7)];
+        let expected = [C::new(1.0, 1.0), C::new(-2.0, 0.5), C::new(0.3, -0.7)];
         let rhs: Vec<C> = (0..3)
             .map(|r| {
                 (0..3).fold(C::new(0.0, 0.0), |acc, c| {
