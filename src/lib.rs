@@ -6,5 +6,6 @@ pub mod ising;
 pub mod linalg;
 pub mod rbm;
 pub mod sampler;
+pub mod train;
 
 pub use num_complex::{Complex, Complex64};
