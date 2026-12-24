@@ -22,7 +22,10 @@ impl Rbm {
         assert!(n_visible > 0, "visible unit count must be positive");
         assert!(n_hidden > 0, "hidden unit count must be positive");
         fn random_param<R: Rng + ?Sized>(rng: &mut R) -> Complex64 {
-            Complex64::new(rng.gen_range(-0.05_f64..0.05), rng.gen_range(-0.05_f64..0.05))
+            Complex64::new(
+                rng.gen_range(-0.05_f64..0.05),
+                rng.gen_range(-0.05_f64..0.05),
+            )
         }
         Self {
             n_visible,
@@ -113,7 +116,10 @@ impl Rbm {
         for i in 0..self.n_visible {
             let sign = if (state >> i) & 1 == 1 { 1.0 } else { -1.0 };
             out.push(Complex64::new(sign, 0.0));
-            for (field, &w) in fields.iter_mut().zip(&self.weights[i * self.n_hidden..(i + 1) * self.n_hidden]) {
+            for (field, &w) in fields
+                .iter_mut()
+                .zip(&self.weights[i * self.n_hidden..(i + 1) * self.n_hidden])
+            {
                 *field += sign * w;
             }
         }

@@ -298,7 +298,11 @@ mod tests {
         let field = 20.0;
         let ising = Ising::new(4, field, true).expect("valid Ising");
         let ground = ground_state(&ising, 100, 1e-11).expect("lanczos converges");
-        assert!((ground.energy - (-80.05)).abs() < 0.01, "E0 = {}", ground.energy);
+        assert!(
+            (ground.energy - (-80.05)).abs() < 0.01,
+            "E0 = {}",
+            ground.energy
+        );
         let uniform_overlap: f64 = ground.state.iter().sum::<f64>() / (16.0_f64).sqrt();
         assert!(uniform_overlap.abs() > 0.999, "overlap {uniform_overlap}");
     }

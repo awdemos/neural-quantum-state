@@ -34,9 +34,7 @@ pub fn evaluate_exact(rbm: &Rbm, ising: &Ising, ground: &ExactGround) -> StateMe
     let amplitude_overlap: Complex64 = psi
         .iter()
         .zip(&ground.state)
-        .fold(Complex64::new(0.0, 0.0), |acc, (&z, &g)| {
-            acc + z.conj() * g
-        });
+        .fold(Complex64::new(0.0, 0.0), |acc, (&z, &g)| acc + z.conj() * g);
     let ground_norm: f64 = ground.state.iter().map(|g| g * g).sum();
     let overlap = amplitude_overlap.norm_sqr() / (norm * ground_norm);
     let relative_error = (exact_energy - ground.energy) / ground.energy.abs();
@@ -65,7 +63,10 @@ mod tests {
         let metrics = evaluate_exact(&rbm, &ising, &ground);
         assert!(metrics.exact_energy >= ground.energy - 1e-10, "{metrics:?}");
         assert!(metrics.relative_error >= -1e-12, "{metrics:?}");
-        assert!(metrics.overlap > 0.0 && metrics.overlap <= 1.0 + 1e-12, "{metrics:?}");
+        assert!(
+            metrics.overlap > 0.0 && metrics.overlap <= 1.0 + 1e-12,
+            "{metrics:?}"
+        );
     }
 
     #[test]
@@ -78,6 +79,10 @@ mod tests {
 
         let metrics = evaluate_exact(&rbm, &ising, &ground);
         assert!(metrics.overlap > 0.99, "overlap {}", metrics.overlap);
-        assert!(metrics.relative_error < 0.01, "rel err {}", metrics.relative_error);
+        assert!(
+            metrics.relative_error < 0.01,
+            "rel err {}",
+            metrics.relative_error
+        );
     }
 }

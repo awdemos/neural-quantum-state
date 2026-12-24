@@ -112,9 +112,7 @@ impl MetropolisSampler {
                 let candidate = current ^ (1usize << site);
                 let log_psi_candidate = rbm.log_psi(candidate);
                 let log_ratio_sq = 2.0 * (log_psi_candidate - log_psis[chain]).re;
-                if log_ratio_sq >= 0.0
-                    || self.rng.gen_range(0.0_f64..1.0).ln() < log_ratio_sq
-                {
+                if log_ratio_sq >= 0.0 || self.rng.gen_range(0.0_f64..1.0).ln() < log_ratio_sq {
                     self.chains[chain] = candidate;
                     log_psis[chain] = log_psi_candidate;
                 }

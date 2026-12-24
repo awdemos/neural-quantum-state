@@ -244,12 +244,7 @@ pub fn train_with_callback(
 
         let mean_e: Complex64 = energies.iter().sum::<Complex64>() / m_f64;
         let mean_o: Vec<Complex64> = (0..p)
-            .map(|k| {
-                o_major[k * m..(k + 1) * m]
-                    .iter()
-                    .sum::<Complex64>()
-                    / m_f64
-            })
+            .map(|k| o_major[k * m..(k + 1) * m].iter().sum::<Complex64>() / m_f64)
             .collect();
         let mean_o_conj: Vec<Complex64> = mean_o.iter().map(|z| z.conj()).collect();
 
@@ -257,11 +252,7 @@ pub fn train_with_callback(
             .into_par_iter()
             .map(|k| {
                 let oc_row = &oc_major[k * m..(k + 1) * m];
-                let cross: Complex64 = oc_row
-                    .iter()
-                    .zip(&energies)
-                    .map(|(&o, &e)| o * e)
-                    .sum();
+                let cross: Complex64 = oc_row.iter().zip(&energies).map(|(&o, &e)| o * e).sum();
                 cross / m_f64 - mean_o_conj[k] * mean_e
             })
             .collect();
@@ -273,11 +264,7 @@ pub fn train_with_callback(
                 let mut row = vec![Complex64::new(0.0, 0.0); p];
                 for l in k..p {
                     let o_row = &o_major[l * m..(l + 1) * m];
-                    let dot: Complex64 = oc_row
-                        .iter()
-                        .zip(o_row)
-                        .map(|(&a, &b)| a * b)
-                        .sum();
+                    let dot: Complex64 = oc_row.iter().zip(o_row).map(|(&a, &b)| a * b).sum();
                     row[l] = dot / m_f64 - mean_o_conj[k] * mean_o[l];
                 }
                 row
@@ -300,8 +287,8 @@ pub fn train_with_callback(
         }
         rbm.set_parameters(&params);
 
-        let should_report = (config.report_every > 0 && step % config.report_every == 0)
-            || step == config.steps;
+        let should_report =
+            (config.report_every > 0 && step % config.report_every == 0) || step == config.steps;
         if should_report {
             let metrics = evaluate_exact(&rbm, &ising, &ground);
             let report = StepReport {

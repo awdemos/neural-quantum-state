@@ -17,7 +17,10 @@ impl fmt::Display for IsingError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::InvalidSpinCount(n) => write!(f, "spin count must be in 1..=20, got {n}"),
-            Self::InvalidField(h) => write!(f, "transverse field must be finite and non-negative, got {h}"),
+            Self::InvalidField(h) => write!(
+                f,
+                "transverse field must be finite and non-negative, got {h}"
+            ),
         }
     }
 }
@@ -79,7 +82,11 @@ impl Ising {
     ///
     /// Panics if `site >= self.n()`.
     pub fn spin(&self, state: usize, site: usize) -> f64 {
-        assert!(site < self.n, "site {site} out of range for {} spins", self.n);
+        assert!(
+            site < self.n,
+            "site {site} out of range for {} spins",
+            self.n
+        );
         if (state >> site) & 1 == 1 { 1.0 } else { -1.0 }
     }
 
@@ -195,7 +202,10 @@ mod tests {
             let h_psi = Complex64::new(h_re[s], h_im[s]);
             let ratio = h_psi / psi[s];
             let local = ising.local_energy(&rbm, s);
-            assert!((ratio - local).norm() < 1e-10, "state {s}: {ratio} vs {local}");
+            assert!(
+                (ratio - local).norm() < 1e-10,
+                "state {s}: {ratio} vs {local}"
+            );
         }
     }
 
